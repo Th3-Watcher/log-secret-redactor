@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { argv } from "node:process";
 
 // Log secret redactor: masks secrets in raw log text, byte-for-byte output.
 // Three substitutions in exact order (order is required — a token can contain
@@ -9,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 // Speed: single readFileSync, three whole-buffer regex passes (each a C++
 // scan — no line splitting, no per-line work, no allocations but the result),
 // single writeFileSync. latin1 keeps every byte untouched outside matches.
-const id = process.argv[2] ?? "0";
+const id = argv[2] ?? "0";
 const raw = readFileSync(`/input/${id}.in`);
 let text = raw.toString("latin1");
 
