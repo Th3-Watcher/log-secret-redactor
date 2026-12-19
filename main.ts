@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 // Single read, three replace passes over the whole buffer, single write:
 // lowest CPU — no line splitting, no per-line work.
 const id = process.argv[2] ?? "0";
-let text = readFileSync(`/input/${id}.in`, "utf8");
+let text: string = readFileSync(`/input/${id}.in`, "utf8");
 
 text = text.replace(/(sk|pk|mfk)_[A-Za-z0-9_-]{12,}/g, "[KEY]");
 text = text.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[EMAIL]");
