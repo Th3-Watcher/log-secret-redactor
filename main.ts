@@ -7,8 +7,8 @@ import { argv } from "node:process";
 //   (1) API tokens (sk|pk|mfk)_… → [KEY]
 //   (2) email addresses → [EMAIL]
 //   (3) 16-digit card sequences → [CARD]
-// Speed: single readFileSync, three whole-buffer regex passes (each a C++
-// scan — no line splitting, no per-line work, no allocations but the result),
+// Speed: one read, three whole-buffer regex scans (each a C++
+// scan — no line splitting, no per-line work),
 // single writeFileSync. latin1 keeps every byte untouched outside matches.
 const id = argv[2] ?? "0";
 const raw = readFileSync(`/input/${id}.in`);
